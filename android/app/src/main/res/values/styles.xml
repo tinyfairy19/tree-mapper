@@ -16,7 +16,8 @@
     </style>
 
 
-    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
-        <item name="android:background">@drawable/splash</item>
+    <!-- 不显示启动页：直接用无 ActionBar 主题，WebView 加载完成后进入主界面 -->
+    <style name="AppTheme.NoActionBarLaunch" parent="@style/AppTheme.NoActionBar">
+        <item name="android:windowBackground">@color/app_background</item>
     </style>
 </resources>

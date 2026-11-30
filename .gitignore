@@ -5,7 +5,10 @@ android/.idea/
 .vscode/
 .claude/
 archive/
-微信公众号.md
+微信公众号*.md
+__pycache__/
+*.pyc
+_tmp_test.py
 *.log
 .DS_Store
 Thumbs.db

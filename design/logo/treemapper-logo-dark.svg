@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="180" viewBox="0 0 600 180"
+     role="img" aria-labelledby="dTitle dDesc">
+  <title id="dTitle">Tree Mapper</title>
+  <desc id="dDesc">Tree Mapper 横向标志（深色背景版）</desc>
+
+  <defs>
+    <!-- ===== 背景 ===== -->
+    <linearGradient id="dBg" x1="4%" y1="-8%" x2="96%" y2="108%">
+      <stop offset="0" stop-color="#4fbf90"/>
+      <stop offset="30%" stop-color="#2b8459"/>
+      <stop offset="66%" stop-color="#16543b"/>
+      <stop offset="1" stop-color="#092019"/>
+    </linearGradient>
+    <radialGradient id="dSpot" cx="22%" cy="8%" r="84%">
+      <stop offset="0" stop-color="#eafff4" stop-opacity=".55"/>
+      <stop offset="36%" stop-color="#9df5cb" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#9df5cb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dVig" cx="50%" cy="44%" r="76%">
+      <stop offset="46%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#00120c" stop-opacity=".46"/>
+    </radialGradient>
+
+    <!-- ===== 玻璃 ===== -->
+    <linearGradient id="dRim" x1="6%" y1="0%" x2="64%" y2="100%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="dGlass" x1="18%" y1="-12%" x2="86%" y2="112%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".32"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".07"/>
+    </linearGradient>
+    <radialGradient id="dCrown" cx="32%" cy="18%" r="88%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".32"/>
+      <stop offset="56%" stop-color="#ffffff" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".06"/>
+    </radialGradient>
+    <radialGradient id="dHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="52%" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- ===== 滤镜 ===== -->
+    <filter id="dBlurXl" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="dBlurMd" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="dBlurSm" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="dGlow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <!-- 磨砂颗粒 -->
+    <filter id="dFrost" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="4" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+      <feComponentTransfer in="g" result="g2">
+        <feFuncA type="linear" slope=".62" intercept="-.10"/>
+      </feComponentTransfer>
+      <feComposite in="g2" in2="SourceAlpha" operator="in"/>
+    </filter>
+
+    <clipPath id="dTile">
+      <rect x="0" y="0" width="512" height="512" rx="118" ry="118"/>
+    </clipPath>
+    <clipPath id="dCrownClip">
+      <circle cx="256" cy="306" r="92"/>
+    </clipPath>
+    <radialGradient id="dAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#3fc98f" stop-opacity=".45"/>
+      <stop offset="55%" stop-color="#1f8b5f" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#1f8b5f" stop-opacity="0"/>
+    </radialGradient>
+    <g id="dMark">
+  <g transform="translate(0 -4)">
+
+    <!-- 投影，保证在浅色背景上也能分辨 -->
+    <g transform="translate(0 12)" filter="url(#dBlurMd)"
+       fill="#04231a" fill-opacity=".30">
+      <path fill-rule="evenodd" d="M256 192 C236 160 208 136 208 116 A48 48 0 0 1 304 116 C304 136 276 160 256 192 Z M238 116 A18 18 0 1 1 274 116 A18 18 0 1 1 238 116 Z"/>
+      <circle cx="256" cy="306" r="94"/>
+      <path d="M245 384 h22 l4 52 a15 15 0 0 1 -30 0 z"/>
+    </g>
+
+    <!-- 树干（先画，顶部被树冠盖住） -->
+    <path d="M245 384 h22 l4 52 a15 15 0 0 1 -30 0 z" fill="url(#dGlass)"/>
+    <path d="M245 384 h22 l4 52 a15 15 0 0 1 -30 0 z" fill="none" stroke="url(#dRim)" stroke-width="4"
+          stroke-linejoin="round"/>
+
+    <!-- 树冠 -->
+    <circle cx="256" cy="306" r="94" fill="url(#dCrown)"/>
+    <g clip-path="url(#dCrownClip)" filter="url(#dBlurSm)" opacity=".9">
+      <g fill="#ffffff" fill-opacity=".10" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.2">
+            <circle cx="256" cy="256" r="42"/>
+            <circle cx="299.3" cy="281" r="42"/>
+            <circle cx="299.3" cy="331" r="42"/>
+            <circle cx="256" cy="356" r="42"/>
+            <circle cx="212.7" cy="331" r="42"/>
+            <circle cx="212.7" cy="281" r="42"/>
+      </g>
+      <circle cx="256" cy="306" r="34" fill="#ffffff" fill-opacity=".10"/>
+    </g>
+    <circle cx="256" cy="306" r="94" fill="none"
+            stroke="url(#dRim)" stroke-width="4"/>
+    <circle cx="256" cy="306" r="90" fill="none"
+            stroke="#ffffff" stroke-opacity=".10" stroke-width="1"/>
+
+    <!-- 定位针 -->
+    <path fill-rule="evenodd" d="M256 192 C236 160 208 136 208 116 A48 48 0 0 1 304 116 C304 136 276 160 256 192 Z M238 116 A18 18 0 1 1 274 116 A18 18 0 1 1 238 116 Z" fill="url(#dGlass)"/>
+    <path fill-rule="evenodd" d="M256 192 C236 160 208 136 208 116 A48 48 0 0 1 304 116 C304 136 276 160 256 192 Z M238 116 A18 18 0 1 1 274 116 A18 18 0 1 1 238 116 Z" fill="none" stroke="url(#dRim)" stroke-width="4"
+          stroke-linejoin="round"/>
+    <circle cx="256" cy="116" r="30" fill="#ffffff" fill-opacity=".30" filter="url(#dGlow)"/>
+  </g>
+    </g>
+  </defs>
+
+  <ellipse cx="94" cy="90" rx="88" ry="88" fill="url(#dAura)"/>
+
+  <use href="#dMark" transform="translate(7 3) scale(0.34)"/>
+
+  <g font-family="'Segoe UI Semibold','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif">
+    <text x="180" y="99" font-size="58" font-weight="600" letter-spacing="-1.2"
+          textLength="350" lengthAdjust="spacingAndGlyphs" fill="#f2fffa">Tree Mapper</text>
+    <text x="181" y="130" font-size="16.5" font-weight="600" letter-spacing="3"
+          fill="#9df5cb" fill-opacity=".72">TREE LOCATION &amp; PLOT MAPPING</text>
+  </g>
+</svg>

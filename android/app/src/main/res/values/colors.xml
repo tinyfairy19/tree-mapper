@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 与 App 画布底色一致，去掉启动页后加载过程无突兀跳色 -->
+    <color name="app_background">#F5F5F0</color>
+</resources>

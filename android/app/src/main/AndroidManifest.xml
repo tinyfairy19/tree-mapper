@@ -38,4 +38,20 @@
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- 扫码 / getUserMedia 需要；Capacitor 的 BridgeWebChromeClient.onPermissionRequest
+         会在运行时向用户申请此权限，但必须先在此声明，否则系统直接静默拒绝 -->
+    <uses-permission android:name="android.permission.CAMERA" />
+
+    <!-- 摄像头非硬性要求，避免无摄像头设备被应用市场过滤 -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+
+    <!-- GPS 轨迹记录（record 模式的 GPS 定位）需要；Capacitor BridgeWebChromeClient
+         会在 navigator.geolocation 调用时向用户申请运行时权限 -->
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- 定位非硬性要求，避免无 GPS 设备无法安装 -->
+    <uses-feature android:name="android.hardware.location" android:required="false" />
+    <uses-feature android:name="android.hardware.location.gps" android:required="false" />
 </manifest>

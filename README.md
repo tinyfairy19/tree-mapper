@@ -11,6 +11,22 @@
 - **Web** — open `index.html` in any browser
 - **Android** — packaged as an APK via Capacitor, fully offline
 
+## Building the APK
+
+```bash
+npm install     # first time only
+npm run sync    # copy www/ into the Android project (cap sync android)
+npm run apk     # outputs android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+- You can also open the `android/` folder in Android Studio.
+- Capacitor 8 requires JDK 21; if `JAVA_HOME` points at JDK 17,
+  `android/gradle.properties` already pins `org.gradle.java.home` to JDK 21.
+- The app entry is the single-file build:
+  `treemapper-menu-record-v18.html` → `index.html` → `www/index.html`
+  (dependencies are inlined). Keep these three in sync, then run `npm run sync`.
+- Permissions: camera (barcode), location (GPS track recording), file access (CSV import/export).
+
 ---
 
 ## Data Format
@@ -106,21 +122,18 @@ LiDAR Scan → Single-tree Segmentation → CSV Export
 ## Architecture
 
 ```
-index.html              → Main page
-css/style.css           → Styles
-js/
-  app.js                → Entry point, wires all modules
-  canvas.js             → Canvas rendering engine + touch interaction
-  csv.js                → CSV import/export (PapaParse)
-  store.js              → IndexedDB wrapper
-  history.js            → Operation history (undo/redo)
-  panel.js              → Edit panel
-  utils.js              → Utilities (rotation, coordinate transforms)
-lib/
-  papaparse.min.js      → CSV parsing library
+treemapper-menu-record-v18.html  → Single-file source (edit this one)
+index.html                       → Browser entry (same file)
+www/index.html                   → Capacitor webDir entry (same file)
+www/sample_data.csv              → 15 sample trees
+www/sample_boundary.txt          → Sample plot boundary
 ```
 
-The Android build exposes native file-picker access via `MainActivity.java` through `ImportHelper` / `ExportHelper` helpers.
+The app is a single-file build: all styles, PapaParse and the ZXing scanner are inlined in the HTML,
+so there is no external js/css dependency.
+
+The Android build exposes native file-picker access via `MainActivity.java` through `ImportHelper` /
+`ExportHelper`; the splash screen has been removed, so the app goes straight to the WebView.
 
 ---
 

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tree Mapper — Logo 预览</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  :root {
+    --ink: #0e1a16;
+    --paper: #f7f8f7;
+    --line: rgba(0,0,0,.10);
+    --brand: #1f6b4d;
+    --brand-deep: #12362a;
+    --mint: #a9f3ce;
+  }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 12% -10%, #e9fff4 0%, rgba(233,255,244,0) 60%),
+      radial-gradient(900px 500px at 100% 0%, #eaf3ff 0%, rgba(234,243,255,0) 55%),
+      var(--paper);
+    padding: 48px 32px 96px;
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; }
+
+  header.page { display: flex; flex-direction: column; gap: 18px; margin-bottom: 44px; }
+  header.page .lock { width: min(520px, 80vw); }
+  header.page h1 { font-size: 26px; margin: 0; letter-spacing: -.4px; }
+  header.page p { margin: 0; color: #55635d; font-size: 14.5px; line-height: 1.7; max-width: 62ch; }
+  .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tag {
+    font-size: 12px; padding: 4px 10px; border-radius: 999px;
+    background: rgba(31,107,77,.08); color: var(--brand); border: 1px solid rgba(31,107,77,.16);
+  }
+
+  section { margin-top: 52px; }
+  h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 1.6px;
+    color: #7b8a83; margin: 0 0 18px; font-weight: 700;
+    display: flex; align-items: center; gap: 12px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .grid { display: grid; gap: 16px; }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .g4 { grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); }
+
+  .card {
+    border-radius: 16px; padding: 22px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 14px; min-height: 210px;
+    border: 1px solid var(--line); background: #fff;
+    box-shadow: 0 1px 2px rgba(16,32,26,.04), 0 12px 28px -18px rgba(16,32,26,.22);
+  }
+  .card .label { font-size: 12px; color: #6b7a73; letter-spacing: .3px; }
+  .card.dark { background: #12100f; border-color: rgba(255,255,255,.10); }
+  .card.dark .label { color: #93a29b; }
+  .card.photo { border: 0; }
+  .p1 { background: linear-gradient(140deg, #2b5d3f 0%, #4d8f5f 42%, #9bd06a 100%); }
+  .p2 { background: linear-gradient(160deg, #1b3b4e 0%, #2f7f8c 48%, #cfe9d9 100%); }
+  .p3 { background: linear-gradient(150deg, #4a2c1a 0%, #8a6238 45%, #d9c08a 100%); }
+  .card.photo .label { color: rgba(255,255,255,.85); }
+
+  .checker {
+    background-image:
+      linear-gradient(45deg, #e6e9e8 25%, transparent 25%),
+      linear-gradient(-45deg, #e6e9e8 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #e6e9e8 75%),
+      linear-gradient(-45deg, transparent 75%, #e6e9e8 75%);
+    background-size: 18px 18px;
+    background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+    background-color: #f4f6f5;
+  }
+
+  .ramp { display: flex; align-items: flex-end; gap: 26px; flex-wrap: wrap; }
+  .ramp figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .ramp figcaption { font-size: 11.5px; color: #7b8a83; letter-spacing: .4px; }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(132px, 1fr)); gap: 12px; }
+  .sw { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+  .sw .chip { height: 62px; }
+  .sw .meta { padding: 9px 11px; font-size: 11.5px; line-height: 1.6; }
+  .sw .meta b { display: block; font-size: 12px; font-weight: 600; }
+  .sw .meta span { color: #7b8a83; font-family: ui-monospace, Consolas, monospace; }
+
+  .mock { width: 100%; max-width: 460px; border-radius: 14px; overflow: hidden;
+          box-shadow: 0 18px 40px -22px rgba(16,32,26,.5); border: 1px solid var(--line); }
+  .mock .bar { background: #2c3e50; color: #ecf0f1; display: flex; align-items: center;
+               gap: 10px; padding: 9px 12px; min-height: 50px; }
+  .mock .bar .sp { flex: 1; }
+  .mock .bar .btn { width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center;
+                    background: rgba(255,255,255,.10); font-size: 15px; }
+  .mock .bar .btn.primary { background: #3498db; }
+  .mock .bar .plot { background: rgba(255,255,255,.10); border-radius: 8px; padding: 6px 10px;
+                     font-size: 12.5px; color: #dfe6e9; min-width: 120px; }
+  .mock .canvas { height: 168px;
+                  background:
+                    radial-gradient(60px 60px at 32% 46%, rgba(255,255,255,.55), rgba(255,255,255,0) 70%),
+                    radial-gradient(42px 42px at 62% 62%, rgba(255,255,255,.45), rgba(255,255,255,0) 70%),
+                    radial-gradient(30px 30px at 50% 34%, rgba(255,255,255,.40), rgba(255,255,255,0) 70%),
+                    linear-gradient(#eef3ef, #e2eae4); }
+  .mock .bottom { background: #fff; border-top: 1px solid var(--line); padding: 10px 12px;
+                  display: flex; gap: 10px; align-items: center; font-size: 12px; color: #66756e; }
+
+  .svgrow { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .svgrow img { display: block; }
+
+  footer { margin-top: 64px; font-size: 12.5px; color: #7b8a83; line-height: 1.8; }
+  footer code { background: rgba(0,0,0,.05); padding: 1px 6px; border-radius: 5px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="page">
+    <img class="lock" src="treemapper-logo.svg" alt="Tree Mapper">
+    <h1>Tree Mapper · 磨砂玻璃标志</h1>
+    <p>标志概念：<b>林冠俯视</b> + <b>测绘准星</b>。外圈是单木树冠（俯视投影），内部八瓣枝叶以半透明玻璃叠加，重叠处自然提亮；中心亮珠是那棵被测量的树，四周的十字刻度把它钉在样地坐标上。整体用磨砂玻璃表现——透光、半透明、带颗粒感和玻璃高光边。</p>
+    <div class="tags">
+      <span class="tag">Glassmorphism</span>
+      <span class="tag">Frosted glass</span>
+      <span class="tag">Vector / SVG</span>
+      <span class="tag">适配 Android 图标</span>
+    </div>
+  </header>
+
+  <section>
+    <h2>主图标</h2>
+    <div class="grid g4">
+      <div class="card">
+        <img src="treemapper-icon.svg" width="180" height="180" alt="主图标">
+        <span class="label">512 · 应用图标</span>
+      </div>
+      <div class="card checker">
+        <img src="treemapper-mark.svg" width="180" height="180" alt="透明标记">
+        <span class="label">透明标记（无底色）</span>
+      </div>
+      <div class="card dark">
+        <img src="treemapper-mark.svg" width="180" height="180" alt="深色背景上的标记">
+        <span class="label">深色背景 · 玻璃质感最明显</span>
+      </div>
+      <div class="card checker">
+        <img src="treemapper-mark-solid.svg" width="180" height="180" alt="实底徽章">
+        <span class="label">实底徽章（任意背景可用）</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>尺寸测试</h2>
+    <div class="card" style="min-height:auto;align-items:flex-start;gap:24px;">
+      <div class="ramp">
+        <figure><img src="treemapper-icon.svg" width="128" height="128" alt="128px"><figcaption>128</figcaption></figure>
+        <figure><img src="treemapper-icon.svg" width="96" height="96" alt="96px"><figcaption>96</figcaption></figure>
+        <figure><img src="treemapper-icon.svg" width="64" height="64" alt="64px"><figcaption>64</figcaption></figure>
+        <figure><img src="treemapper-icon.svg" width="48" height="48" alt="48px"><figcaption>48</figcaption></figure>
+        <figure><img src="treemapper-icon.svg" width="32" height="32" alt="32px"><figcaption>32</figcaption></figure>
+        <figure><img src="treemapper-icon.svg" width="24" height="24" alt="24px"><figcaption>24</figcaption></figure>
+      </div>
+      <div class="ramp">
+        <figure><img src="treemapper-mark-solid.svg" width="96" height="96" alt="solid 96px"><figcaption>实底 96</figcaption></figure>
+        <figure><img src="treemapper-mark-solid.svg" width="48" height="48" alt="solid 48px"><figcaption>48</figcaption></figure>
+        <figure><img src="treemapper-mark-solid.svg" width="32" height="32" alt="solid 32px"><figcaption>32</figcaption></figure>
+        <figure><img src="treemapper-mark-solid.svg" width="24" height="24" alt="solid 24px"><figcaption>24</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>背景适配</h2>
+    <div class="grid g4">
+      <div class="card photo p1"><img src="treemapper-mark.svg" width="160" height="160" alt="林地"><span class="label">林地绿</span></div>
+      <div class="card photo p2"><img src="treemapper-mark.svg" width="160" height="160" alt="水域"><span class="label">冷色远景</span></div>
+      <div class="card photo p3"><img src="treemapper-mark.svg" width="160" height="160" alt="土壤"><span class="label">土壤棕</span></div>
+      <div class="card"> <img src="treemapper-mark-solid.svg" width="160" height="160" alt="白底"><span class="label">白底（用实底版）</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>横向标志</h2>
+    <div class="grid g3" style="grid-template-columns:1fr;">
+      <div class="card" style="align-items:stretch;">
+        <img src="treemapper-logo.svg" style="width:100%;max-width:520px;" alt="横向标志 浅色">
+        <span class="label">浅色背景</span>
+      </div>
+      <div class="card dark" style="align-items:stretch;">
+        <img src="treemapper-logo-dark.svg" style="width:100%;max-width:520px;" alt="横向标志 深色">
+        <span class="label">深色背景</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>配色</h2>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#4fbf90"></div><div class="meta"><b>嫩叶</b><span>#4FBF90</span></div></div>
+      <div class="sw"><div class="chip" style="background:#2b8459"></div><div class="meta"><b>林冠</b><span>#2B8459</span></div></div>
+      <div class="sw"><div class="chip" style="background:#16543b"></div><div class="meta"><b>深林</b><span>#16543B</span></div></div>
+      <div class="sw"><div class="chip" style="background:#12362a"></div><div class="meta"><b>墨绿（字标）</b><span>#12362A</span></div></div>
+      <div class="sw"><div class="chip" style="background:#a9f3ce"></div><div class="meta"><b>薄荷高光</b><span>#A9F3CE</span></div></div>
+      <div class="sw"><div class="chip" style="background:#2c3e50"></div><div class="meta"><b>工具栏（沿用 App）</b><span>#2C3E50</span></div></div>
+      <div class="sw"><div class="chip" style="background:#3498db"></div><div class="meta"><b>主色（沿用 App）</b><span>#3498DB</span></div></div>
+      <div class="sw"><div class="chip" style="background:#f5f5f0"></div><div class="meta"><b>画布底（沿用 App）</b><span>#F5F5F0</span></div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>App 内使用示意</h2>
+    <div class="svgrow">
+      <div class="mock">
+        <div class="bar">
+          <img src="treemapper-mark.svg" width="30" height="30" alt="">
+          <span style="font-size:14px;letter-spacing:.2px;">Tree Mapper</span>
+          <span class="sp"></span>
+          <span class="plot">样地 A-03</span>
+          <span class="btn primary">📂</span>
+          <span class="btn">💾</span>
+        </div>
+        <div class="canvas"></div>
+        <div class="bottom">共 128 棵 · Real ID 96 <span class="sp" style="flex:1"></span> DBH 比例 0.05</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    文件说明：<code>treemapper-icon.svg</code> 圆角方形应用图标 ·
+    <code>treemapper-mark.svg</code> 透明磨砂玻璃标记（深色/图片背景） ·
+    <code>treemapper-mark-solid.svg</code> 实底徽章 ·
+    <code>treemapper-logo.svg</code> / <code>treemapper-logo-dark.svg</code> 横向标志。<br>
+    字标使用 Segoe UI Semibold 并以 <code>textLength</code> 锁定宽度；若需印刷或对外交付，建议在 Illustrator / Inkscape 中转为轮廓路径。
+  </footer>
+
+</div>
+</body>
+</html>

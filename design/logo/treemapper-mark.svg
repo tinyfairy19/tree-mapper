@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"
+     role="img" aria-labelledby="mTitle mDesc">
+  <title id="mTitle">Tree Mapper 标记</title>
+  <desc id="mDesc">透明背景的磨砂玻璃标记，适用于深色或图片背景</desc>
+
+  <defs>
+    <!-- ===== 背景 ===== -->
+    <linearGradient id="mBg" x1="4%" y1="-8%" x2="96%" y2="108%">
+      <stop offset="0" stop-color="#4fbf90"/>
+      <stop offset="30%" stop-color="#2b8459"/>
+      <stop offset="66%" stop-color="#16543b"/>
+      <stop offset="1" stop-color="#092019"/>
+    </linearGradient>
+    <radialGradient id="mSpot" cx="22%" cy="8%" r="84%">
+      <stop offset="0" stop-color="#eafff4" stop-opacity=".55"/>
+      <stop offset="36%" stop-color="#9df5cb" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#9df5cb" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="mVig" cx="50%" cy="44%" r="76%">
+      <stop offset="46%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#00120c" stop-opacity=".46"/>
+    </radialGradient>
+
+    <!-- ===== 玻璃 ===== -->
+    <linearGradient id="mRim" x1="6%" y1="0%" x2="64%" y2="100%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+      <stop offset="40%" stop-color="#ffffff" stop-opacity=".24"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="mGlass" x1="18%" y1="-12%" x2="86%" y2="112%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".32"/>
+      <stop offset="48%" stop-color="#ffffff" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".07"/>
+    </linearGradient>
+    <radialGradient id="mCrown" cx="32%" cy="18%" r="88%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".32"/>
+      <stop offset="56%" stop-color="#ffffff" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".06"/>
+    </radialGradient>
+    <radialGradient id="mHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="52%" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- ===== 滤镜 ===== -->
+    <filter id="mBlurXl" x="-45%" y="-45%" width="190%" height="190%">
+      <feGaussianBlur stdDeviation="30"/>
+    </filter>
+    <filter id="mBlurMd" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="mBlurSm" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+    <filter id="mGlow" x="-200%" y="-200%" width="500%" height="500%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <!-- 磨砂颗粒 -->
+    <filter id="mFrost" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="4" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+      <feComponentTransfer in="g" result="g2">
+        <feFuncA type="linear" slope=".62" intercept="-.10"/>
+      </feComponentTransfer>
+      <feComposite in="g2" in2="SourceAlpha" operator="in"/>
+    </filter>
+
+    <clipPath id="mTile">
+      <rect x="0" y="0" width="512" height="512" rx="118" ry="118"/>
+    </clipPath>
+    <clipPath id="mCrownClip">
+      <circle cx="256" cy="306" r="92"/>
+    </clipPath>
+  </defs>
+
+  <g transform="translate(256 256) scale(1.14) translate(-256 -256)">
+  <g transform="translate(0 -4)">
+
+    <circle cx="256" cy="306" r="150" fill="url(#mHalo)"
+            filter="url(#mBlurMd)" opacity=".55"/>
+
+    <!-- 投影，保证在浅色背景上也能分辨 -->
+    <g transform="translate(0 12)" filter="url(#mBlurMd)"
+       fill="#04231a" fill-opacity=".26">
+      <path fill-rule="evenodd" d="M256 192 C236 160 208 136 208 116 A48 48 0 0 1 304 116 C304 136 276 160 256 192 Z M238 116 A18 18 0 1 1 274 116 A18 18 0 1 1 238 116 Z"/>
+      <circle cx="256" cy="306" r="94"/>
+      <path d="M245 384 h22 l4 52 a15 15 0 0 1 -30 0 z"/>
+    </g>
+
+    <!-- 树干（先画，顶部被树冠盖住） -->
+    <path d="M245 384 h22 l4 52 a15 15 0 0 1 -30 0 z" fill="url(#mGlass)"/>
+    <path d="M245 384 h22 l4 52 a15 15 0 0 1 -30 0 z" fill="none" stroke="url(#mRim)" stroke-width="4"
+          stroke-linejoin="round"/>
+
+    <!-- 树冠 -->
+    <circle cx="256" cy="306" r="94" fill="url(#mCrown)"/>
+    <g clip-path="url(#mCrownClip)" filter="url(#mBlurSm)" opacity=".9">
+      <g fill="#ffffff" fill-opacity=".10" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.2">
+            <circle cx="256" cy="256" r="42"/>
+            <circle cx="299.3" cy="281" r="42"/>
+            <circle cx="299.3" cy="331" r="42"/>
+            <circle cx="256" cy="356" r="42"/>
+            <circle cx="212.7" cy="331" r="42"/>
+            <circle cx="212.7" cy="281" r="42"/>
+      </g>
+      <circle cx="256" cy="306" r="34" fill="#ffffff" fill-opacity=".10"/>
+    </g>
+    <circle cx="256" cy="306" r="94" fill="none"
+            stroke="url(#mRim)" stroke-width="4"/>
+    <circle cx="256" cy="306" r="90" fill="none"
+            stroke="#ffffff" stroke-opacity=".10" stroke-width="1"/>
+
+    <!-- 定位针 -->
+    <path fill-rule="evenodd" d="M256 192 C236 160 208 136 208 116 A48 48 0 0 1 304 116 C304 136 276 160 256 192 Z M238 116 A18 18 0 1 1 274 116 A18 18 0 1 1 238 116 Z" fill="url(#mGlass)"/>
+    <path fill-rule="evenodd" d="M256 192 C236 160 208 136 208 116 A48 48 0 0 1 304 116 C304 136 276 160 256 192 Z M238 116 A18 18 0 1 1 274 116 A18 18 0 1 1 238 116 Z" fill="none" stroke="url(#mRim)" stroke-width="4"
+          stroke-linejoin="round"/>
+    <circle cx="256" cy="116" r="30" fill="#ffffff" fill-opacity=".30" filter="url(#mGlow)"/>
+  </g>
+  </g>
+</svg>

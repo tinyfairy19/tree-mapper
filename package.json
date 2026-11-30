@@ -4,6 +4,8 @@
   "description": "Tree Mapper - 森林单木数据野外调查工具",
   "main": "index.html",
   "scripts": {
+    "sync": "npx cap sync android",
+    "apk": "npx cap sync android && cd android && gradlew.bat assembleDebug",
     "android": "npx cap sync && npx cap open android"
   },
   "keywords": [

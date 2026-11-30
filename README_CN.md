@@ -7,6 +7,22 @@
 - **网页版**：打开 `index.html` 直接在浏览器中使用
 - **安卓版**：通过 Capacitor 打包为 APK，完全离线运行
 
+## 打包 APK
+
+```bash
+npm install     # 首次执行
+npm run sync    # 将 www/ 同步到 android 工程（cap sync android）
+npm run apk     # 输出 android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+- 也可直接用 Android Studio 打开 `android/` 目录构建。
+- Capacitor 8 需要 JDK 21；本机 `JAVA_HOME` 若是 JDK 17，已在
+  `android/gradle.properties` 中用 `org.gradle.java.home` 指向 JDK 21。
+- 当前应用入口为单文件版本：
+  `treemapper-menu-record-v18.html` → `index.html` → `www/index.html`
+  （依赖已内联，无需外部 js/css）。改动功能后请同步这三个文件，再执行 `npm run sync`。
+- 权限：相机（扫码）、定位（GPS 轨迹记录）、文件读写（CSV 导入/导出）。
+
 ## 数据格式
 
 支持导入 CSV 文件（UTF-8 或 GBK 编码），包含以下字段：
@@ -90,21 +106,17 @@ CSV 数据导入
 ## 技术架构
 
 ```
-index.html          → 主页面
-css/style.css       → 样式
-js/
-  app.js            → 主入口，串联所有模块
-  canvas.js         → Canvas 渲染引擎 + 触控交互
-  csv.js            → CSV 导入导出（PapaParse）
-  store.js          → IndexedDB 封装
-  history.js        → 操作历史（撤销/重做）
-  panel.js          → 编辑面板
-  utils.js          → 工具函数（旋转、坐标变换）
-lib/
-  papaparse.min.js  → CSV 解析库
+treemapper-menu-record-v18.html  → 单文件源码（功能改动请改这里）
+index.html                       → 浏览器版入口（与上面同一文件）
+www/index.html                   → Capacitor webDir 入口（同一文件）
+www/sample_data.csv              → 15 棵单木示例数据
+www/sample_boundary.txt          → 样地边界示例
 ```
 
-Android 端通过 `MainActivity.java` 暴露原生接口 `ImportHelper` / `ExportHelper`，实现文件选择器访问和 Download 保存。
+应用为单文件构建：样式、PapaParse、ZXing 扫码库全部内联在 HTML 中，没有外部 js/css 依赖。
+
+Android 端通过 `MainActivity.java` 暴露原生接口 `ImportHelper` / `ExportHelper`，实现文件选择器访问和 Download 保存；
+启动页已移除，App 直接进入 WebView。
 
 ## 测试数据
 
